@@ -1,7 +1,7 @@
 // Generic extractor for platforms supported by yt-dlp (must be installed on the host; see Dockerfile).
 const { execFile } = require('child_process');
 const run = url => new Promise((ok, no) => execFile('yt-dlp', ['-J', '--no-playlist', '--no-warnings', url], { maxBuffer: 30e6, timeout: 45e3 }, (e, out, se) => {
-  if (e) return no(Object.assign(new Error(se || e.message), { code: /private|unavailable|not available|removed|login|age/i.test(se) ? 'unavailable' : 'failed' }));
+  if (e) return no(Object.assign(new Error(se || e.message), { code: e.code === 'ENOENT' ? 'dependency_missing' : /private|unavailable|not available|removed|login|age/i.test(se) ? 'unavailable' : 'failed' }));
   try { ok(JSON.parse(out)); } catch (x) { no(x); }
 }));
 const defs = { video: { id: 'video', label: 'Video', title: 'Video', hint: 'MP4 in available qualities' }, audio: { id: 'audio', label: 'Audio', title: 'Audio', hint: 'Audio track only' } };

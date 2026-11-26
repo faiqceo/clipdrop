@@ -7,6 +7,7 @@ const sign = u => crypto.createHmac('sha256', SECRET).update(u).digest('hex').sl
 const token = u => Buffer.from(u).toString('base64url') + '.' + sign(u);
 const bad = (res, code, error, message) => res.status(code).json({ error, message });
 
+app.get('/healthz', (_, res) => res.status(200).type('text').send('ok'));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h', extensions: ['html'] }));
 app.get('/api/platforms', (_, res) => res.json(Object.entries(platforms).map(([slug, p]) => ({ slug, ...p.meta }))));
 
@@ -24,6 +25,7 @@ app.post('/api/process', async (req, res) => {
     res.json(out);
   } catch (e) {
     if (e.code === 'unavailable') return bad(res, 404, 'unavailable', 'This media is private, removed, or unavailable.');
+    if (e.code === 'dependency_missing') return bad(res, 503, 'dependency_missing', 'yt-dlp is not installed on this server. Install it or deploy using the Dockerfile.');
     console.error(platform, e.message);
     bad(res, 502, 'failed', 'Processing failed. Try again in a moment.');
   }
