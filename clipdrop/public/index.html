@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CLIPDROP – Download videos and audio from your favourite platforms</title>
+<meta name="description" content="Download videos and audio from TikTok, YouTube, Instagram, Snapchat, Facebook, X, Pinterest and Reddit. No account needed.">
+<meta name="theme-color" content="#121316"><link rel="stylesheet" href="style.css"></head><body>
+<nav><div class="wrap"><a class="logo" href="/">CLIP<i>DROP</i></a><div class="links"><a href="/">Home</a><a href="#platforms">Supported platforms</a><a href="#how">How it works</a><a href="#faq">FAQ</a></div></div></nav>
+<header class="hero"><div class="wrap"><h1>Download Media From Your Favourite Platforms.</h1><p class="sub">One simple platform for downloading videos and audio from across the internet.</p><p class="sub">No account, no installs. Pick a platform, paste a link, download.</p></div></header>
+<main class="wrap"><div class="grid" id="platforms" aria-label="Supported platforms"></div>
+<section id="how"><h2>How it works</h2><ol class="steps"><li><b>Pick a platform</b>Choose where your video lives.</li><li><b>Choose a type</b>Video, HD video or audio, depending on the platform.</li><li><b>Paste the link</b>Copy the URL from the app or browser.</li><li><b>Download</b>Preview the result and pick a quality.</li></ol></section>
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Do I need an account?</summary><p>No. CLIPDROP has no sign-up, login or stored history.</p></details>
+<details><summary>Are my downloads stored?</summary><p>No. Links are processed on request and nothing is kept on our servers.</p></details>
+<details><summary>Why did my link fail?</summary><p>The media may be private, removed or region-locked. Check that the link opens in a logged-out browser.</p></details>
+<details><summary>Is it legal to download any video?</summary><p>Only download content you own or have permission to save. Respect creators and each platform's terms.</p></details></section></main>
+<footer><div class="wrap">© CLIPDROP. Not affiliated with any supported platform.</div></footer>
+<script>fetch('/api/platforms').then(r=>r.json()).then(l=>{document.getElementById('platforms').innerHTML=l.map(p=>`<a class="card" href="/${p.slug}"><div class="mark" style="--c:${p.color}">${p.mark}</div><div><b>${p.name}</b><span>${p.desc}</span></div></a>`).join('')})</script></body></html>
