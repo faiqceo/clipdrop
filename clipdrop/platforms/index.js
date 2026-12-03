@@ -7,6 +7,6 @@ module.exports = {
   snapchat: P('Snapchat', 'Spotlight and public stories', '#fffc00', 'Sc', /(^|\.)snapchat\.com$/, ['video']),
   facebook: P('Facebook', 'Public videos and reels', '#1877f2', 'Fb', /(^|\.)(facebook\.com|fb\.watch)$/),
   twitter: P('X (Twitter)', 'Videos and GIFs from posts', '#e7e9ea', 'X', /(^|\.)(twitter\.com|x\.com)$/),
-  pinterest: P('Pinterest', 'Video pins', '#e60023', 'Pi', /(^|\.)(pinterest\.[a-z.]+|pin\.it)$/, ['video']),
+  pinterest: P('Pinterest', 'Video pins', '#e60023', 'Pi', /(^|\.)(pinterest\.(?:com|[a-z]{2,3}(?:\.[a-z]{2})?)|pin\.it)$/, ['video']),
   reddit: P('Reddit', 'Videos from posts', '#ff6a33', 'Re', /(^|\.)(reddit\.com|redd\.it)$/, ['video'])
 };

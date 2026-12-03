@@ -9,7 +9,11 @@ module.exports = {
   meta: { name: 'TikTok', desc: 'Videos without watermark, HD and MP3', color: '#25f4ee', mark: 'Tt', categories: cats },
   match: /(^|\.)tiktok\.com$/,
   async process(url, category) {
-    const r = await fetch('https://www.tikwm.com/api/?hd=1&url=' + encodeURIComponent(url), { headers: { 'User-Agent': 'Mozilla/5.0' } });
+    const r = await fetch('https://www.tikwm.com/api/?hd=1&url=' + encodeURIComponent(url), {
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+      signal: AbortSignal.timeout(20_000)
+    });
+    if (!r.ok) throw err(`TikWM returned HTTP ${r.status}`, 'failed');
     const j = await r.json();
     if (j.code !== 0 || !j.data) throw err(j.msg || 'failed', /private|unavailable|removed|not exist/i.test(j.msg || '') ? 'unavailable' : 'failed');
     const d = j.data, base = (d.id || 'tiktok');
